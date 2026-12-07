@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'vehicules_screen.dart';
 import 'entretiens_screen.dart';
+import 'ajouter_entretien_screen.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -76,10 +77,21 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                actionCard(
-                  'Prendre rendez-vous',
-                  'Planifier un service au garage',
-                ),
+               GestureDetector(
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            const AjouterEntretienScreen(),
+      ),
+    );
+  },
+  child: actionCard(
+    'Prendre rendez-vous',
+    'Planifier un service au garage',
+  ),
+),
                 actionCard(
                   'Entretiens',
                   'Voir les opérations à venir',

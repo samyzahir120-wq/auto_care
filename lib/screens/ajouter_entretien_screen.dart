@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import'../models/entretien.dart';
 class AjouterEntretienScreen extends StatefulWidget {
   const AjouterEntretienScreen({super.key});
 
@@ -15,6 +15,11 @@ class _AjouterEntretienScreenState
   static const Color primary = Color(0xFF205C66);
 
   String vehicule = 'Honda Civic 2009';
+  final typeController = TextEditingController();
+final dateController = TextEditingController();
+final kilometrageController = TextEditingController();
+final coutController = TextEditingController();
+final notesController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -69,33 +74,49 @@ class _AjouterEntretienScreenState
                   },
                 ),
                 const SizedBox(height: 20),
-                champ('Type d’entretien', Icons.build),
-                const SizedBox(height: 20),
-                champ('Date', Icons.calendar_today),
-                const SizedBox(height: 20),
-                champ('Kilométrage', Icons.speed),
-                const SizedBox(height: 20),
-                champ('Coût (\$)', Icons.attach_money),
-                const SizedBox(height: 20),
-                champ('Notes', Icons.description,
-                    obligatoire: false),
-                const SizedBox(height: 30),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: primary,
-                    foregroundColor: Colors.white,
+              
+              champ("Type d'entretien", Icons.build,
+    controller: typeController),
+const SizedBox(height: 20),
+
+champ('Date', Icons.calendar_today,
+    controller: dateController),
+const SizedBox(height: 20),
+
+champ('Kilométrage', Icons.speed,
+    controller: kilometrageController),
+const SizedBox(height: 20),
+
+champ('Coût (\$)', Icons.attach_money,
+    controller: coutController),
+const SizedBox(height: 20),
+
+champ('Notes', Icons.description,
+    controller: notesController,
+    obligatoire: false),
+    const SizedBox(height: 30),
+ElevatedButton(
+  style: ElevatedButton.styleFrom(
+    backgroundColor: primary,
+    foregroundColor: Colors.white,
                     padding: const EdgeInsets.all(16),
                   ),
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      ScaffoldMessenger.of(context)
-                          .showSnackBar(
-                        const SnackBar(
-                          content: Text('Formulaire validé'),
-                        ),
-                      );
-                    }
-                  },
+                 
+                onPressed: () {
+  if (_formKey.currentState!.validate()) {
+    final entretien = Entretien(
+      vehicule: vehicule,
+      type: typeController.text,
+      date: dateController.text,
+      kilometrage: kilometrageController.text,
+      cout: coutController.text,
+      notes: notesController.text,
+    );
+
+    listeEntretiens.add(entretien);
+    Navigator.pop(context);
+  }
+},
                   child: const Text('Enregistrer'),
                 ),
               ],
@@ -107,23 +128,25 @@ class _AjouterEntretienScreenState
   }
 
   Widget champ(
-    String label,
-    IconData icone, {
-    bool obligatoire = true,
-  }) {
-    return TextFormField(
-      decoration: InputDecoration(
-        labelText: label,
-        prefixIcon: Icon(icone, color: primary),
-        border: const OutlineInputBorder(),
-      ),
-      validator: (value) {
-        if (obligatoire &&
-            (value == null || value.trim().isEmpty)) {
-          return 'Veuillez remplir ce champ';
-        }
-        return null;
-      },
-    );
-  }
+  String label,
+  IconData icone, {
+  bool obligatoire = true,
+  TextEditingController? controller,
+}) {
+  return TextFormField(
+    controller: controller,
+    decoration: InputDecoration(
+      labelText: label,
+      prefixIcon: Icon(icone, color: primary),
+      border: const OutlineInputBorder(),
+    ),
+    validator: (value) {
+      if (obligatoire &&
+          (value == null || value.trim().isEmpty)) {
+        return 'Veuillez remplir ce champ';
+      }
+      return null;
+    },
+  );
+}
 }

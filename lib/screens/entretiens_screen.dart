@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import '../models/entretien.dart';
 class EntretiensScreen extends StatelessWidget {
   const EntretiensScreen({super.key});
 
@@ -79,7 +79,15 @@ class EntretiensScreen extends StatelessWidget {
                 'Terminé',
                 Icons.check_circle_outline,
               ),
-            ],
+            ...listeEntretiens.map(
+  (entretien) => entretienCard(
+    entretien.type,
+    entretien.vehicule,
+    entretien.date,
+    Icons.check_circle_outline,
+  ),
+),
+],
           ),
         ),
       ),
