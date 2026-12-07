@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'vehicules_screen.dart';
+import 'entretiens_screen.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -101,12 +102,19 @@ class HomeScreen extends StatelessWidget {
         selectedItemColor: primary,
         unselectedItemColor: Colors.grey,
         currentIndex: 0,
-        onTap: (index) {
+     onTap: (index) {
   if (index == 1) {
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => const VehiculesScreen(),
+      ),
+    );
+  } else if (index == 2) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const EntretiensScreen(),
       ),
     );
   }
