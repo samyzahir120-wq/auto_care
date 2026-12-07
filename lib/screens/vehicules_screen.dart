@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'detail_vehicule_screen.dart';
 class VehiculesScreen extends StatelessWidget {
   const VehiculesScreen({super.key});
 
@@ -30,17 +30,18 @@ class VehiculesScreen extends StatelessWidget {
                 const SizedBox(height: 20),
 
                 vehicleCard(
-                  'Honda Civic 2009',
-                  'Essence • 184 000 km',
-                  'État général : Bon',
-                ),
+  context,
+  'Honda Civic 2009',
+  'Essence • 184 000 km',
+  'État général : Bon',
+),
 
-                vehicleCard(
-                  'Toyota Yaris 2007',
-                  'Essence • 165 000 km',
-                  'Inspection recommandée',
-                ),
-
+vehicleCard(
+  context,
+  'Toyota Yaris 2007',
+  'Essence • 165 000 km',
+  'Inspection recommandée',
+),
                 const SizedBox(height: 20),
 
                 const ListTile(
@@ -77,11 +78,12 @@ class VehiculesScreen extends StatelessWidget {
     );
   }
 
-  Widget vehicleCard(
-    String title,
-    String subtitle,
-    String status,
-  ) {
+ Widget vehicleCard(
+  BuildContext context,
+  String title,
+  String subtitle,
+  String status,
+) {
     return Card(
       color: Colors.white,
       margin: const EdgeInsets.only(bottom: 15),
@@ -89,6 +91,18 @@ class VehiculesScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       child: ListTile(
+        onTap: () {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => DetailVehiculeScreen(
+ nom: title,
+kilometrage: subtitle.split(' • ').last,
+etat: status.replaceFirst('État général : ', ''),
+      ),
+    ),
+  );
+},
         contentPadding: const EdgeInsets.all(15),
         leading: const CircleAvatar(
           backgroundColor: Color(0xFFE4EEEE),
