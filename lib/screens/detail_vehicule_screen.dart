@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'ajouter_entretien_screen.dart';
 class DetailVehiculeScreen extends StatelessWidget {
   final String nom;
   final String kilometrage;
@@ -86,14 +86,23 @@ class DetailVehiculeScreen extends StatelessWidget {
                   trailing: Icon(Icons.chevron_right),
                 ),
               ),
-              const Card(
-                child: ListTile(
-                  leading: Icon(Icons.build, color: primary),
-                  title: Text('Ajouter un entretien'),
-                  subtitle: Text('Signaler une opération'),
-                  trailing: Icon(Icons.chevron_right),
-                ),
-              ),
+             Card(
+  child: ListTile(
+    onTap: () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) =>
+              AjouterEntretienScreen(),
+        ),
+      );
+    },
+    leading: const Icon(Icons.build, color: primary),
+    title: const Text('Ajouter un entretien'),
+    subtitle: const Text('Signaler une opération'),
+    trailing: const Icon(Icons.chevron_right),
+  ),
+),
               const SizedBox(height: 20),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
