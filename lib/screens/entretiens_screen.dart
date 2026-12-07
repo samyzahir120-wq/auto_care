@@ -1,10 +1,61 @@
 import 'package:flutter/material.dart';
 import '../models/entretien.dart';
-class EntretiensScreen extends StatelessWidget {
+class EntretiensScreen extends StatefulWidget {
   const EntretiensScreen({super.key});
 
-  static const Color primaryColor = Color(0xFF246B73);
+  @override
+  State<EntretiensScreen> createState() =>
+      _EntretiensScreenState();
+}
 
+class _EntretiensScreenState extends State<EntretiensScreen> {
+
+  static const Color primaryColor = Color(0xFF246B73);
+void modifierEntretien(Entretien entretien) {
+  final controller = TextEditingController(
+    text: entretien.type,
+  );
+
+  showDialog(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Modifier entretien'),
+      content: TextField(
+        controller: controller,
+        decoration: const InputDecoration(
+          labelText: 'Type entretien',
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Annuler'),
+        ),
+        TextButton(
+          onPressed: () {
+            if (controller.text.trim().isEmpty) return;
+
+            setState(() {
+              final index = listeEntretiens.indexOf(entretien);
+
+              listeEntretiens[index] = Entretien(
+                vehicule: entretien.vehicule,
+                type: controller.text.trim(),
+                date: entretien.date,
+                kilometrage: entretien.kilometrage,
+                cout: entretien.cout,
+                notes: entretien.notes,
+              );
+            });
+
+            Navigator.pop(context);
+          },
+          child: const Text('Enregistrer'),
+        ),
+      ],
+    ),
+  );
+}
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -79,12 +130,37 @@ class EntretiensScreen extends StatelessWidget {
                 'Terminé',
                 Icons.check_circle_outline,
               ),
-            ...listeEntretiens.map(
-  (entretien) => entretienCard(
-    entretien.type,
-    entretien.vehicule,
-    entretien.date,
-    Icons.check_circle_outline,
+        ...listeEntretiens.map(
+  (entretien) => Column(
+    children: [
+      entretienCard(
+        entretien.type,
+        entretien.vehicule,
+        entretien.date,
+        Icons.check_circle_outline,
+      ),
+      Row(
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: [
+    IconButton(
+      icon: const Icon(Icons.edit_outlined),
+      color: primaryColor,
+      onPressed: () {
+        modifierEntretien(entretien);
+      },
+    ),
+    IconButton(
+      icon: const Icon(Icons.delete_outline),
+      color: Colors.red,
+      onPressed: () {
+        setState(() {
+          listeEntretiens.remove(entretien);
+        });
+      },
+    ),
+  ],
+),
+    ],
   ),
 ),
 ],
